@@ -1,0 +1,211 @@
+/* jesus.page — calm, readable, lasting */
+
+:root {
+  --bg: #faf9f6;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+  --accent: #1e3a5f;
+  --gold: #b8860b;
+  --border: #e5e2dc;
+  --header-h: 4.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+.narrow { max-width: 42rem; }
+
+h1, h2, h3 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 0.75em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--gold); }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  height: var(--header-h);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: "Libre Baskerville", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo:hover { color: var(--gold); }
+
+/* Nav */
+.main-nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  width: 2.5rem;
+  height: 2rem;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  margin: 6px 0;
+  transition: 0.2s;
+}
+
+/* Hero & sections */
+.hero {
+  padding: 8rem 0 6rem;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: 1.35rem;
+  color: var(--muted);
+  max-width: 36rem;
+  margin: 1rem auto 2rem;
+}
+
+blockquote {
+  margin: 3rem auto 0;
+  max-width: 28rem;
+  font-family: "Libre Baskerville", serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--accent);
+  border-left: 3px solid var(--gold);
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+blockquote footer {
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-family: "Source Sans 3", sans-serif;
+}
+
+.page-header {
+  padding: 5rem 0 2rem;
+}
+
+section { padding: 3rem 0; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 4rem;
+}
+
+.footer-brand {
+  font-family: "Libre Baskerville", serif;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+
+  .main-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s ease;
+  }
+
+  .main-nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
