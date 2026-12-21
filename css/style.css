@@ -237,6 +237,14 @@ section { padding: 3rem 0; }
   font-style: italic;
 }
 
+.prose p {
+  margin: 0 0 1.25em;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 720px) {
   .timeline::before { left: 0.4rem; }
   .timeline li { padding-left: 2rem; }
