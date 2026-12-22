@@ -104,6 +104,43 @@ a:hover { color: var(--gold); }
   color: var(--gold);
 }
 
+.has-submenu {
+  position: relative;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  min-width: 16rem;
+  padding: 0.75rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  z-index: 200;
+}
+
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
+  display: block;
+}
+
+.submenu li {
+  margin: 0;
+}
+
+.submenu a {
+  display: block;
+  padding: 0.4rem 1.25rem;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.submenu a:hover {
+  background: rgba(184, 134, 11, 0.08);
+}
+
 .nav-toggle {
   display: none;
   background: none;
@@ -112,6 +149,7 @@ a:hover { color: var(--gold); }
   height: 2rem;
   position: relative;
   cursor: pointer;
+  margin-left: auto;
 }
 
 .nav-toggle span {
@@ -273,7 +311,10 @@ section { padding: 3rem 0; }
   .timeline::before { left: 0.4rem; }
   .timeline li { padding-left: 2rem; }
 
-  .nav-toggle { display: block; }
+  .nav-toggle {
+    display: block;
+    margin-left: auto;
+  }
 
   .main-nav {
     position: absolute;
@@ -299,5 +340,23 @@ section { padding: 3rem 0; }
     flex-direction: column;
     align-items: center;
     gap: 1.25rem;
+  }
+
+  .submenu {
+    position: static;
+    display: none;
+    border: none;
+    box-shadow: none;
+    padding: 0.5rem 0 0;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .has-submenu.open .submenu {
+    display: block;
+  }
+
+  .submenu a {
+    padding: 0.35rem 0;
   }
 }

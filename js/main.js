@@ -16,7 +16,6 @@ async function loadIncludes() {
 
     if (headerSlot) {
       headerSlot.innerHTML = headerHTML;
-      // Insert nav into the placeholder inside the header
       const navPlaceholder = document.getElementById('nav-placeholder');
       if (navPlaceholder) navPlaceholder.innerHTML = navHTML;
     }
@@ -41,6 +40,16 @@ async function loadIncludes() {
         toggle.setAttribute('aria-expanded', open);
       });
     }
+
+    // Submenu toggle on mobile (and click on desktop if preferred)
+    document.querySelectorAll('.has-submenu > a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 720) {
+          e.preventDefault();
+          link.parentElement.classList.toggle('open');
+        }
+      });
+    });
   } catch (err) {
     console.error('Failed to load shared includes:', err);
   }
